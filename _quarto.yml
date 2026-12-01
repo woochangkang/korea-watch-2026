@@ -9,7 +9,9 @@ project:
     - "!prompts/"
     - "!*conflicted copy*"
     - "!*충돌*사본*"
+  pre-render: scripts/write_status.py   # 허브가 읽는 status.json (자료 기준일)
   resources:
+    - status.json
     - assets/korea_plants_map.js
 
 lang: ko
