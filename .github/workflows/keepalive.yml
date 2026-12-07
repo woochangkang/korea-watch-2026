@@ -1,0 +1,26 @@
+name: Keepalive
+
+# GitHub는 공개 저장소에 60일 동안 활동이 없으면 예약 워크플로우를 자동으로 끈다.
+# 이 사이트는 데이터를 커밋하지 않고 예약 재빌드만 하므로(publish.yml), 매달 1일 날짜 한 줄을
+# 커밋해 활동을 남긴다. GITHUB_TOKEN으로 한 push는 다른 워크플로우를 깨우지 않는다.
+on:
+  schedule:
+    - cron: "41 3 1 * *"   # 매달 1일 03:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Commit keepalive date
+        run: |
+          date -u +%F > .github/keepalive.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/keepalive.txt
+          git diff --cached --quiet || git commit -m "keepalive: $(date -u +%F)"
+          git push
