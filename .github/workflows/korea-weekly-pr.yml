@@ -1,14 +1,17 @@
 name: Korea plants weekly review PR
 
 # 주간 점검 루틴(prompts/korea_plants_weekly.md)이 korea-weekly/pending 을 push하면
-# 데이터를 검사하고 PR을 연다. PR이 이미 열려 있으면 이번 주 보고서를 댓글로 단다.
+# 데이터를 검사하고 PR을 연 뒤 자동으로 병합하고 배포한다(2026-12-17 사용자 결정).
+# 검사에 실패하거나 data/korea/ 밖의 파일이 바뀌었으면 병합하지 않고 PR을 열어 둔다.
+# PR이 이미 열려 있으면 이번 주 보고서를 댓글로 단다.
 on:
   push:
     branches: ["korea-weekly/pending"]
 
 permissions:
-  contents: read
+  contents: write        # 병합
   pull-requests: write
+  actions: write         # GITHUB_TOKEN 병합은 push 이벤트를 만들지 않아 배포를 직접 실행한다
 
 jobs:
   open-pr:
@@ -24,7 +27,7 @@ jobs:
           REPORT=$(ls data/korea/weekly/*.md | sort | tail -1)
           RUN=$(basename "$REPORT" .md)
           cp "$REPORT" /tmp/body.md
-          printf '\n\n---\n검토 후 병합하면 사이트에 반영됩니다. 새 공장 후보(data/korea/candidates/)는 병합 전 로컬에서 지역구 배정(scripts/build_korea_plants.py)이 필요합니다.\n' >> /tmp/body.md
+          printf '\n\n---\n데이터 검사를 통과하면 자동으로 병합되어 사이트에 반영됩니다. 새 공장 후보(data/korea/candidates/)는 지도에 넣으려면 로컬에서 지역구 배정(scripts/build_korea_plants.py)이 필요합니다.\n' >> /tmp/body.md
           NUM=$(gh pr list --head korea-weekly/pending --state open --json number -q '.[0].number')
           if [ -n "$NUM" ]; then
             gh pr comment "$NUM" --body-file /tmp/body.md
@@ -32,3 +35,16 @@ jobs:
           else
             gh pr create --base main --head korea-weekly/pending --title "주간 점검: 한국 기업 미국 공장 (~${RUN})" --body-file /tmp/body.md
           fi
+      - name: Merge and publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BRANCH=korea-weekly/pending
+          FILES=$(gh pr diff "$BRANCH" --name-only)
+          OUTSIDE=$(echo "$FILES" | grep -v '^data/korea/' || true)
+          if [ -n "$OUTSIDE" ]; then
+            echo "::error::data/korea/ 밖의 파일이 바뀌어 자동 병합하지 않음: $OUTSIDE"
+            exit 1
+          fi
+          gh pr merge "$BRANCH" --merge --delete-branch --match-head-commit "$GITHUB_SHA"
+          gh workflow run publish.yml --ref main

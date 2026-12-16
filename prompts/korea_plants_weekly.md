@@ -48,7 +48,7 @@
 ## 5. 검사와 push
 - `python3 scripts/check_korea_weekly.py` — 실패하면 고치고 다시 돌린다. 실패를 남긴 채 push하지 않는다.
 - `git add data/korea && git commit -m "주간 점검: 한국 기업 미국 공장 ($RUN)" && git push -u origin korea-weekly/pending`
-- PR은 Actions(`korea-weekly-pr.yml`)가 연다(이미 열려 있으면 이번 보고서를 댓글로 단다). 루틴은 PR을 열거나 병합하지 않는다.
+- PR은 Actions(`korea-weekly-pr.yml`)가 연다(이미 열려 있으면 이번 보고서를 댓글로 단다). 검사를 통과하고 `data/korea/` 밖의 변경이 없으면 Actions가 자동으로 병합하고 배포한다. 루틴은 PR을 열거나 병합하지 않는다.
 
 ## 금지
 - 숫자를 추정해 채우지 않는다. 열어 본 페이지에 없는 값은 비운다.
