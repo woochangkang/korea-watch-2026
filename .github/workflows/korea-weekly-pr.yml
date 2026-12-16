@@ -46,5 +46,5 @@ jobs:
             echo "::error::data/korea/ 밖의 파일이 바뀌어 자동 병합하지 않음: $OUTSIDE"
             exit 1
           fi
-          gh pr merge "$BRANCH" --merge --delete-branch --match-head-commit "$GITHUB_SHA"
+          gh pr merge "$BRANCH" -R "$GITHUB_REPOSITORY" --merge --delete-branch --match-head-commit "$GITHUB_SHA"
           gh workflow run publish.yml --ref main
