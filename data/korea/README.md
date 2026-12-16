@@ -9,8 +9,8 @@
 | `sources/joint_fact_sheet_related_docs.md` | USTR 성명·전략투자 MOU 등 관련 문서 목록(열람 여부 표기) | 고정 |
 | `joint_fact_sheet.json` | 원문 41개 문단을 경제·안보로 묶은 것. `ko`·`en`은 원문 그대로, `label`·`sector`·`theme`는 사이트 편집 분류 | 수기 |
 | `top100_groups_2026.csv` | 공정위 2026 공시대상기업집단 1~100위(2026-04-29 발표, 별첨2 원표에서 직접 추출) | 연 1회 |
-| `us_plants.csv` | 100대 그룹 미국 공장 73곳. 행마다 출처 URL·`verified`(fetched/partial)·검증 메모(`notes`)·최근 보도(`latest_news`·`latest_news_url`) | 수기·주간 점검 PR |
-| `plant_news.csv` | 공장별 보도 경과(plant_id·date·event·summary_kr·outlet·url·fetched). date는 YYYY / YYYY-MM / YYYY-MM-DD — 일자를 모르면 줄여 쓴다 | 수기·주간 점검 PR |
+| `us_plants.csv` | 100대 그룹 미국 공장 73곳. 행마다 출처 URL·`verified`(fetched/partial)·검증 메모(`notes`)·최근 보도(`latest_news`·`latest_news_url`) | 수기·주간 점검 PR(검사 통과 시 자동 병합) |
+| `plant_news.csv` | 공장별 보도 경과(plant_id·date·event·summary_kr·outlet·url·fetched). date는 YYYY / YYYY-MM / YYYY-MM-DD — 일자를 모르면 줄여 쓴다 | 수기·주간 점검 PR(검사 통과 시 자동 병합) |
 | `pending_checks.csv` | 검색 요약에만 근거한 변경 후보·미검증 신규 후보. 반영하지 않고 다음 점검에서 확인 | 주간 점검 |
 | `sources/aggregate_lists_2026-10-26.md` | 언론·연구기관 공개 목록 11건과의 대조 기록 | 고정 |
 | `us_plants_districts.json` | 공장 → 2026 본선 하원 지역구(생성물) | 스크립트 |
